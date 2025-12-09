@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Skill Gap Visibility - WELE Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #dafae5;
+        }
+        .slide {
+            width: 1280px;
+            min-height: 720px;
+            display: flex;
+            flex-direction: row;
+            background-color: #dafae5;
+        }
+        .left-section {
+            width: 50%;
+            background-color: #0b4524;
+            color: #ffffff;
+            padding: 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-section {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        .subtitle {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        .description {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+        .right-section img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 8px;
+        }
+        .contact-info {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-style: italic;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body style="">
+<div class="slide">
+<div class="left-section">
+<h1>Skill Gap Visibility</h1>
+<div class="subtitle">Department-level insights without extra evaluation work</div>
+<div class="description">
+<p>WELE provides real-time visibility into student strengths and support needs across departments. Get actionable insights without requiring additional faculty time or evaluation burden.</p>
+<p class="mt-4">• Data-led mentoring decisions<br>
+                • Targeted lab/project design<br>
+                • Measurable improvement tracking<br>
+                • No extra faculty workload</p>
+</div>
+<div class="contact-info">
+                WELE Team | contact@wele.ai
+            </div>
+</div>
+<div class="right-section">
+<img alt="Skill assessment analytics dashboard" src="https://page.gensparksite.com/slides_images/b7f8beb4785876d6de18807714effaec.webp" data-height-listener-added="true">
+<div class="chart-container">
+<canvas id="skillChart" width="750" height="390" style="display: block; box-sizing: border-box; height: 260px; width: 500px;"></canvas>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var ctx = document.getElementById('skillChart').getContext('2d');
+            var chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Programming', 'Communication', 'Problem Solving', 'Teamwork', 'Analytics'],
+                    datasets: [{
+                        label: 'Student Strength',
+                        data: [85, 65, 78, 82, 70],
+                        backgroundColor: '#0b4524',
+                        borderColor: '#0b4524',
+                        borderWidth: 1
+                    }, {
+                        label: 'Industry Requirement',
+                        data: [95, 90, 85, 88, 80],
+                        backgroundColor: '#2a9d8f',
+                        borderColor: '#2a9d8f',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20,
+                                color: '#0b4524'
+                            },
+                            grid: {
+                                color: 'rgba(11, 69, 36, 0.1)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#0b4524'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                color: '#0b4524',
+                                font: {
+                                    family: 'Manrope'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body></html>
